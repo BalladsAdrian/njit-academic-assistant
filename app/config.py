@@ -1,0 +1,18 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Application settings, loaded from environment variables or a .env file."""
+
+    app_name: str = "NJIT Academic Assistant"
+    gemini_api_key: str = ""
+    database_url: str = "postgresql://postgres:postgres@localhost:5432/njit_assistant"
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
