@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     app_name: str = "NJIT Academic Assistant"
     gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
     database_url: str = "postgresql://postgres:postgres@localhost:5432/njit_assistant"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
